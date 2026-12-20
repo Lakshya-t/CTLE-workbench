@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from research.instaequilizer import rc, spice
+from ctle.instaequilizer import rc, spice
 
 
 class EvidenceTests(unittest.TestCase):

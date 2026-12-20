@@ -10,9 +10,9 @@ from pathlib import Path
 
 import numpy as np
 
-from research.instaequilizer.ctle_measure import run_thermal_reference
-from research.instaequilizer.metrics import PSD_UNITS, NoiseSweep, integrate_noise, measure_hd3
-from research.instaequilizer.spice import EvidenceError, verify_evidence
+from ctle.instaequilizer.ctle_measure import run_thermal_reference
+from ctle.instaequilizer.metrics import PSD_UNITS, NoiseSweep, integrate_noise, measure_hd3
+from ctle.instaequilizer.spice import EvidenceError, verify_evidence
 
 
 def synthetic_waveform(frequency_hz: float, ratio: float) -> tuple[np.ndarray, np.ndarray]:

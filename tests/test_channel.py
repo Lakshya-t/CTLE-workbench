@@ -8,7 +8,7 @@ import unittest
 
 import numpy as np
 
-from research.instaequilizer import channel, spice
+from ctle.instaequilizer import channel, spice
 
 
 class ChannelTests(unittest.TestCase):

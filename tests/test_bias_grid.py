@@ -8,10 +8,10 @@ import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
 
-from research.instaequilizer import bias_grid as grid
-from research.instaequilizer import bias_revision
-from research.instaequilizer.ctle import Corner
-from research.instaequilizer.spice import EvidenceError, sha256
+from ctle.instaequilizer import bias_grid as grid
+from ctle.instaequilizer import bias_revision
+from ctle.instaequilizer.ctle import Corner
+from ctle.instaequilizer.spice import EvidenceError, sha256
 
 
 def synthetic_grid():
@@ -119,7 +119,7 @@ class ArchiveTests(unittest.TestCase):
                 grid.checked(base, models, grid.PRIOR, Corner(), "ac", ac, op)
 
     def test_grid_replay_rejects_changed_journal_or_repeated_id(self):
-        from research.audit.check_bias_grid import journal_entries
+        from ctle.audit.check_bias_grid import journal_entries
 
         header = {key: "synthetic-test" for key in (
             "experiment_id", "protocol_sha256", "prior_experiment_id", "prior_sha256",

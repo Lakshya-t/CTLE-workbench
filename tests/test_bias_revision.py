@@ -4,8 +4,8 @@ import unittest
 from dataclasses import asdict, replace
 from pathlib import Path
 
-from research.instaequilizer import bias_revision as revision
-from research.instaequilizer.ctle import REFERENCE, Corner, deck
+from ctle.instaequilizer import bias_revision as revision
+from ctle.instaequilizer.ctle import REFERENCE, Corner, deck
 
 
 class BiasRevisionTests(unittest.TestCase):

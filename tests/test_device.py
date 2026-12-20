@@ -4,8 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from research.instaequilizer import device, legacy_op
-from research.instaequilizer.spice import EvidenceError
+from ctle.instaequilizer import device, legacy_op
+from ctle.instaequilizer.spice import EvidenceError
 
 
 class DeviceTests(unittest.TestCase):

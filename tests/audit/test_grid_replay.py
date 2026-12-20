@@ -6,9 +6,9 @@ from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
 
-from research.audit import check_bias_grid as grid
-from research.audit import check_bias_revision as prior
-from research.audit import check_new_evidence as audit
+from ctle.audit import check_bias_grid as grid
+from ctle.audit import check_bias_revision as prior
+from ctle.audit import check_new_evidence as audit
 
 
 class ReplayTests(unittest.TestCase):

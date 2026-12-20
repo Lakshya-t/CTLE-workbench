@@ -6,8 +6,8 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from research.instaequilizer import channel, ctle_measure, link, receiver
-from research.instaequilizer.spice import EvidenceError
+from ctle.instaequilizer import channel, ctle_measure, link, receiver
+from ctle.instaequilizer.spice import EvidenceError
 
 
 class LinkTests(unittest.TestCase):

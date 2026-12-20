@@ -6,9 +6,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from zipfile import ZipFile
 
-from research.instaequilizer.evidence import export, verify_run
-from research.instaequilizer.rc import run
-from research.instaequilizer.spice import EvidenceError, sha256
+from ctle.instaequilizer.evidence import export, verify_run
+from ctle.instaequilizer.rc import run
+from ctle.instaequilizer.spice import EvidenceError, sha256
 
 
 class EvidenceArchivingTests(unittest.TestCase):

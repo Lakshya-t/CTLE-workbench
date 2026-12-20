@@ -3,7 +3,7 @@
 import math
 import unittest
 
-from research import literature_benchmark as bench
+from ctle import literature_benchmark as bench
 
 
 class LiteratureTests(unittest.TestCase):

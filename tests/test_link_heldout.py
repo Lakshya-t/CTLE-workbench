@@ -6,8 +6,8 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from research.instaequilizer import link, link_heldout
-from research.instaequilizer.spice import EvidenceError
+from ctle.instaequilizer import link, link_heldout
+from ctle.instaequilizer.spice import EvidenceError
 
 
 class HeldoutTests(unittest.TestCase):

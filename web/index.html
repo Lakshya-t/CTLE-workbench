@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the simulated response of a 5 Gb/s analog equalizer and compare 45 operating conditions.">
+  <meta name="theme-color" content="#131c28">
+  <title>instaEquilizer · Demo</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="shell masthead">
+    <a class="brand" href="./" aria-label="instaEquilizer home"><span class="mark" aria-hidden="true">∿</span>instaEquilizer</a>
+    <nav aria-label="Explore demo">
+      <a href="#response">Frequency response</a>
+      <a href="#corners">Operating conditions</a>
+      <a href="#receiver">Receiver</a>
+    </nav>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <p class="label">5 Gb/s NRZ <span> / </span> Analog equalizer</p>
+        <h1 id="title">Equalizing a<br>serial signal.</h1>
+        <p>A differential circuit that boosts high frequencies to compensate for channel loss. Explore its frequency response and see how it behaves as process, voltage, and temperature change.</p>
+      </div>
+      <aside aria-label="Simulation scope">
+        <div><strong>2.5 <small>GHz</small></strong><span>Nyquist frequency</span></div>
+        <div><strong id="coverage">45</strong><span>Operating conditions</span></div>
+        <p>Recorded schematic simulations with SKY130A device models. Controls explore saved results.</p>
+      </aside>
+    </section>
+
+    <noscript><p class="notice">Enable JavaScript to explore the saved plots and measurements.</p></noscript>
+    <p class="notice" id="data-error" hidden>Measurements could not be loaded. Open the complete demo build.</p>
+
+    <section class="panel response" id="response" aria-labelledby="response-title">
+      <div class="section-head">
+        <div>
+          <p class="label">Nominal bridge · v1</p>
+          <h2 id="response-title">Frequency response</h2>
+          <p>Differential output gain at 1.8 V and 27 °C.</p>
+        </div>
+        <div class="switch" role="group" aria-label="Nominal plot">
+          <button type="button" id="frequency-button" aria-pressed="true">AC response</button>
+          <button type="button" id="tone-button" aria-pressed="false">2.5 GHz tone</button>
+        </div>
+      </div>
+      <div class="plot">
+        <div class="plot-heading">
+          <span id="plot-title">Gain (dB)</span>
+          <div class="legend"><span><i></i><span id="main-trace">Output / input</span></span><span id="secondary"><i></i><span id="secondary-trace">Nyquist</span></span></div>
+        </div>
+        <canvas id="waveform" role="img" aria-label="Differential gain in decibels versus frequency"></canvas>
+      </div>
+      <dl class="stats">
+        <div><dt>Gain at Nyquist</dt><dd id="nominal-gain">—</dd></div>
+        <div><dt>Peak frequency</dt><dd id="nominal-peak">—</dd></div>
+        <div><dt>DC power, including bias</dt><dd id="nominal-power">—</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel" id="corners" aria-labelledby="corner-title">
+      <div class="section-head">
+        <div>
+          <p class="label">Revised bridge · v2</p>
+          <h2 id="corner-title">Operating conditions</h2>
+          <p>Select a process, supply voltage, and temperature from the 45-point sweep.</p>
+        </div>
+      </div>
+      <div class="selects">
+        <label>Process<select id="process"><option>TT</option><option>SS</option><option>FF</option><option>SF</option><option>FS</option></select></label>
+        <label>Supply<select id="voltage"><option>1.71 V</option><option selected>1.80 V</option><option>1.89 V</option></select></label>
+        <label>Temperature<select id="temperature"><option>0 °C</option><option selected>27 °C</option><option>125 °C</option></select></label>
+      </div>
+      <dl class="stats" aria-live="polite">
+        <div><dt>Minimum headroom during tone</dt><dd id="corner-headroom">—</dd><small>50 mV design minimum</small></div>
+        <div><dt>Third harmonic, 2.5 GHz tone</dt><dd id="corner-hd3">—</dd><small>100 mV differential input peak</small></div>
+        <div><dt>Input-referred noise</dt><dd id="corner-noise">—</dd><small>100 kHz to 2.5 GHz</small></div>
+      </dl>
+    </section>
+
+    <section class="panel" id="receiver" aria-labelledby="receiver-title">
+      <div class="section-head">
+        <div>
+          <p class="label">Two passive channels · nominal v2</p>
+          <h2 id="receiver-title">Receiver comparison</h2>
+          <p>Vertical eye opening from the held-out pulse-model runs. A larger opening gives the receiver more voltage margin.</p>
+        </div>
+        <div class="switch" role="group" aria-label="Channel profile">
+          <button type="button" id="lower-loss" aria-pressed="false">Lower loss</button>
+          <button type="button" id="higher-loss" aria-pressed="true">Higher loss</button>
+        </div>
+      </div>
+      <p class="chart-caption" id="channel-description" aria-live="polite"></p>
+      <div class="bars" aria-live="polite">
+        <div><span>Channel only</span><div class="track" aria-hidden="true"><div id="channel-bar"></div></div><strong id="channel-value">—</strong></div>
+        <div><span>With CTLE</span><div class="track" aria-hidden="true"><div id="ctle-bar"></div></div><strong id="ctle-value">—</strong></div>
+        <div><span>With CTLE + DFE</span><div class="track" aria-hidden="true"><div id="dfe-bar"></div></div><strong id="dfe-value">—</strong></div>
+      </div>
+      <p class="detail">Bars show mean eye opening across eight clean blocks. The one-tap decision-feedback equalizer (DFE) is a software model.</p>
+    </section>
+
+    <section class="panel counterexample" aria-labelledby="bias-title">
+      <div>
+        <p class="label">Original 1.2 V circuit</p>
+        <h2 id="bias-title">Why the bias circuit changed</h2>
+        <p>The ideal sink forced the tail below ground and delivered power. The bridge replaces it with MOS current sinks and checks their available headroom.</p>
+      </div>
+      <div class="warning"><strong id="legacy-tail">—</strong><span>Original tail voltage</span></div>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <span>instaEquilizer <span class="divider">/</span> Schematic simulation</span>
+    <a id="source-link" hidden>Source and local setup</a>
+  </footer>
+</body>
+</html>

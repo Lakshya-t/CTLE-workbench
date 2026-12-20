@@ -9,11 +9,11 @@ from pathlib import Path
 
 import numpy as np
 
-from research.instaequilizer.ctle import REFERENCE, Corner
-from research.instaequilizer.evaluator import AnalysisOutcome, Budget, Evaluator, Proposal
-from research.instaequilizer.proposals import SearchSpace
-from research.instaequilizer.search import _gp, bayesian_optimization, differential_evolution
-from research.instaequilizer.spec import EvaluationSpec
+from ctle.instaequilizer.ctle import REFERENCE, Corner
+from ctle.instaequilizer.evaluator import AnalysisOutcome, Budget, Evaluator, Proposal
+from ctle.instaequilizer.proposals import SearchSpace
+from ctle.instaequilizer.search import _gp, bayesian_optimization, differential_evolution
+from ctle.instaequilizer.spec import EvaluationSpec
 
 CORNERS = Corner(), Corner("ss", 1.71, 125)
 METHODS = {"de": differential_evolution, "bo": bayesian_optimization}

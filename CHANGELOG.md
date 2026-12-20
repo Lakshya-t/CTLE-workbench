@@ -1,20 +1,13 @@
 # Changelog
 
-## Verified schematic handoff
+## Browser demo
 
-- Completed the revised v2 direct-drive sweep across 45 corners and archived the 180 follow-on analyses with independent raw-data replay.
-- Extended the nominal linked receiver evaluation with frozen calibration and held-out blocks. Preserved the conventional-method and trained/untrained PPO pilots with measured analysis costs.
-- Published the research README, clarified the scope of the historical guides, and enabled the verification workflow for the default branch.
-- Listed the remaining linked receiver, statistical, optimizer, physical implementation and licensing work in the [project README](README.md).
+- Added a static viewer for the measured AC response, tone waveform, corner results, and channel comparison.
+- Added a one-command local simulation entry point after tool installation.
+- Kept the simulator, verification tools, and measurement archives in the default checkout. Earlier prototypes and development records are available in the commit history.
 
-## Reconstruction foundations
+## Circuit and simulator
 
-- Preserved the historical submission and audited its numerical summaries, model checks, circuit topology, measurement paths and optimizer accounting.
-- Pinned the official Ciel SKY130A build and Ngspice distribution. Added isolated simulator runs, raw data and log manifests, and a verified evidence archive.
-- Characterized four transistor profiles and reproduced the historical bias failure. Added a source-bridge CTLE with a physical mirror bias, analytical derivation, calibrated differential measurements and a live schematic demonstration.
-- Recorded the failed v1 hot-corner compliance checks and a preregistered manual common-mode retest. Kept the original results and criteria.
-- Validated two passive channel profiles, implemented recursive behavioral DFE, and reproduced linked nominal receiver measurements with held-out pulse-model evaluation.
-- Added a strict specification loader, screening evaluator and budget ledger as a foundation for controlled optimizer experiments.
-- Documented contributor attribution and prepared a proposed MIT license pending rights confirmation.
-
-See [progress](PROGRESS.md) and the [independent review](research/independent-review.md) for the scope of the evidence and open release criteria.
+- Built a source-degenerated differential CTLE with MOS current sinks. The revised input bias cleared the electrical headroom check across 45 deterministic conditions.
+- Added pinned tool and model installation, simulator manifests, numerical checks, and an independent raw-data replay.
+- Added two channel profiles, a behavioral one-tap DFE, and initial comparisons of circuit-sizing methods.

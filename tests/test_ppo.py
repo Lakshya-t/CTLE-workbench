@@ -11,11 +11,11 @@ from statistics import NormalDist
 
 import numpy as np
 
-from research.instaequilizer.ctle import REFERENCE, Corner
-from research.instaequilizer.evaluator import AnalysisOutcome, Budget, Evaluator
-from research.instaequilizer.ppo import PPO, PPOConfig, RolloutStep, clipped_surrogate, generalized_advantage, squashed_log_prob
-from research.instaequilizer.proposals import SearchSpace
-from research.instaequilizer.spec import EvaluationSpec
+from ctle.instaequilizer.ctle import REFERENCE, Corner
+from ctle.instaequilizer.evaluator import AnalysisOutcome, Budget, Evaluator
+from ctle.instaequilizer.ppo import PPO, PPOConfig, RolloutStep, clipped_surrogate, generalized_advantage, squashed_log_prob
+from ctle.instaequilizer.proposals import SearchSpace
+from ctle.instaequilizer.spec import EvaluationSpec
 
 
 def known_transition(policy, context):

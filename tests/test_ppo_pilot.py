@@ -8,11 +8,11 @@ from pathlib import Path
 
 import numpy as np
 
-from research.audit.check_ppo_pilot import replay_policy
-from research.instaequilizer.evaluator import AnalysisOutcome, Evaluator
-from research.instaequilizer.ppo import PPO
-from research.instaequilizer.ppo_pilot import load_pilot, run_policy
-from research.instaequilizer.spice import sha256
+from ctle.audit.check_ppo_pilot import replay_policy
+from ctle.instaequilizer.evaluator import AnalysisOutcome, Evaluator
+from ctle.instaequilizer.ppo import PPO
+from ctle.instaequilizer.ppo_pilot import load_pilot, run_policy
+from ctle.instaequilizer.spice import sha256
 
 
 class PPOPilotTests(unittest.TestCase):

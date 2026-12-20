@@ -6,8 +6,8 @@ import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
-from research.instaequilizer.demo import _capture, _demo_status, run
-from research.instaequilizer.spice import EVIDENCE_SCHEMA, EvidenceError, seal
+from ctle.instaequilizer.demo import _capture, _demo_status, run
+from ctle.instaequilizer.spice import EVIDENCE_SCHEMA, EvidenceError, seal
 
 
 class DemoTests(unittest.TestCase):

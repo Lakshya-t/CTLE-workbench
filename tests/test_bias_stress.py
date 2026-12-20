@@ -7,8 +7,8 @@ from dataclasses import asdict
 from pathlib import Path
 from unittest.mock import patch
 
-from research.instaequilizer import bias_grid, bias_stress, ctle, ctle_measure
-from research.instaequilizer.spice import EVIDENCE_SCHEMA, EvidenceError, sha256, write_json
+from ctle.instaequilizer import bias_grid, bias_stress, ctle, ctle_measure
+from ctle.instaequilizer.spice import EVIDENCE_SCHEMA, EvidenceError, sha256, write_json
 
 
 class BiasStressTests(unittest.TestCase):

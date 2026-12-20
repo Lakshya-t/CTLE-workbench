@@ -6,8 +6,8 @@ import unittest
 from dataclasses import replace
 from pathlib import Path
 
-from research.instaequilizer import ctle
-from research.instaequilizer.spice import EvidenceError
+from ctle.instaequilizer import ctle
+from ctle.instaequilizer.spice import EvidenceError
 
 
 class BridgeTests(unittest.TestCase):

@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from research.instaequilizer import receiver
+from ctle.instaequilizer import receiver
 
 
 class ReceiverTests(unittest.TestCase):

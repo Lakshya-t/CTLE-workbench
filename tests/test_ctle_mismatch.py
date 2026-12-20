@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from research.instaequilizer import ctle, ctle_mismatch as probe, spice
+from ctle.instaequilizer import ctle, ctle_mismatch as probe, spice
 
 
 def write_fixture(path, *, values=None, device=None, missing_last=False):

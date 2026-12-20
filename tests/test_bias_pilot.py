@@ -6,12 +6,12 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from research.instaequilizer import bias_pilot
-from research.instaequilizer.ctle import Design
-from research.instaequilizer.evaluator import AnalysisOutcome, Budget, Evaluator
-from research.instaequilizer.proposals import SearchSpace
-from research.instaequilizer.spec import EvaluationSpec
-from research.instaequilizer.spice import EvidenceError, sha256
+from ctle.instaequilizer import bias_pilot
+from ctle.instaequilizer.ctle import Design
+from ctle.instaequilizer.evaluator import AnalysisOutcome, Budget, Evaluator
+from ctle.instaequilizer.proposals import SearchSpace
+from ctle.instaequilizer.spec import EvaluationSpec
+from ctle.instaequilizer.spice import EvidenceError, sha256
 
 
 class PilotTests(unittest.TestCase):

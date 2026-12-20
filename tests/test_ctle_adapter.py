@@ -8,10 +8,10 @@ from dataclasses import asdict
 from pathlib import Path
 from unittest.mock import patch
 
-from research.instaequilizer import ctle, pdk, spice
-from research.instaequilizer.ctle_adapter import CTLEAdapter
-from research.instaequilizer.evaluator import Budget, Evaluator, Proposal
-from research.instaequilizer.spec import EvaluationSpec
+from ctle.instaequilizer import ctle, pdk, spice
+from ctle.instaequilizer.ctle_adapter import CTLEAdapter
+from ctle.instaequilizer.evaluator import Budget, Evaluator, Proposal
+from ctle.instaequilizer.spec import EvaluationSpec
 
 LOCK = "1" * 64
 KEY = "2" * 64

@@ -8,10 +8,10 @@ from collections import Counter
 from dataclasses import asdict, replace
 from pathlib import Path
 
-from research.instaequilizer.ctle import REFERENCE, Corner
-from research.instaequilizer.evaluator import AnalysisOutcome, Budget, Evaluator, Proposal, ac_design, assess, physical_key
-from research.instaequilizer.proposals import SearchSpace, analytical_reference, sampled_proposals
-from research.instaequilizer.spec import EvaluationSpec
+from ctle.instaequilizer.ctle import REFERENCE, Corner
+from ctle.instaequilizer.evaluator import AnalysisOutcome, Budget, Evaluator, Proposal, ac_design, assess, physical_key
+from ctle.instaequilizer.proposals import SearchSpace, analytical_reference, sampled_proposals
+from ctle.instaequilizer.spec import EvaluationSpec
 
 PDK_DIGEST = "1" * 64
 TOOL_DIGEST = "2" * 64
