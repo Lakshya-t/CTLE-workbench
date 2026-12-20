@@ -4,7 +4,23 @@ const element = (id) => document.getElementById(id);
 const format = (value, digits, unit) => value.toFixed(digits).replace("-", "−") + " " + unit;
 const data = window.demoData;
 
-function drawWaveform(mode) {
+// Magnitude of the finite-conductance half circuit, documented in ctle/theory.md.
+function calculatedGain(frequencyHz, resistance, capacitanceFf, bridge) {
+  const omega = 2 * Math.PI * frequencyHz;
+  const sourceReal = 2 / resistance + bridge.sinkGds;
+  const sourceImaginary = 2 * omega * capacitanceFf * 1e-15;
+  const drainReal = 1 / bridge.drainResistance;
+  const drainImaginary = omega * bridge.loadCapacitance;
+  const transistor = bridge.gm + bridge.gmbs + bridge.gds;
+  const real = (drainReal + bridge.gds) * sourceReal - drainImaginary * sourceImaginary
+    + transistor * drainReal;
+  const imaginary = (drainReal + bridge.gds) * sourceImaginary + drainImaginary * sourceReal
+    + transistor * drainImaginary;
+  const magnitude = bridge.gm * Math.hypot(sourceReal, sourceImaginary) / Math.hypot(real, imaginary);
+  return 20 * Math.log10(magnitude);
+}
+
+function drawWaveform(mode, prediction) {
   const isFrequency = mode === "ac";
   const canvas = element("waveform");
   const ctx = canvas.getContext("2d");
@@ -17,8 +33,11 @@ function drawWaveform(mode) {
   ctx.scale(ratio, ratio);
 
   const bounds = { left: 39, right: width - 14, top: 12, bottom: height - 47 };
+  const boundValues = prediction.map(([, gain]) => gain);
+  const gainLower = 6 * Math.floor(Math.min(-24, ...boundValues) / 6);
+  const gainUpper = 6 * Math.ceil(Math.max(6, ...boundValues) / 6);
   const domain = isFrequency
-    ? { x: [6, 11], y: [-24, 6] }
+    ? { x: [6, 11], y: [gainLower, gainUpper] }
     : { x: [4.4, 6.4], y: [-160, 160] };
   const x = (v) => bounds.left + (v - domain.x[0]) / (domain.x[1] - domain.x[0]) * (bounds.right - bounds.left);
   const y = (v) => bounds.bottom - (v - domain.y[0]) / (domain.y[1] - domain.y[0]) * (bounds.bottom - bounds.top);
@@ -44,7 +63,8 @@ function drawWaveform(mode) {
   }
   ctx.fillText(isFrequency ? "Frequency (Hz, log scale)" : "Time (ns)", width / 2, height - 8);
   ctx.textAlign = "right";
-  for (const value of isFrequency ? [-24, -18, -12, -6, 0, 6] : [-160, -80, 0, 80, 160]) {
+  const gainTicks = Array.from({length: (gainUpper - gainLower) / 6 + 1}, (_, i) => gainLower + 6 * i);
+  for (const value of isFrequency ? gainTicks : [-160, -80, 0, 80, 160]) {
     const position = y(value);
     line([bounds.left, position], [bounds.right, position]);
     ctx.fillText(String(value), bounds.left - 7, position + 4);
@@ -58,9 +78,14 @@ function drawWaveform(mode) {
     ctx.setLineDash([]);
   }
   const traces = isFrequency
-    ? [[data.nominal.ac, "#8fe9cf"]]
-    : [[data.nominal.tone.Input, "#ffc694"], [data.nominal.tone.Output, "#8fe9cf"]];
-  for (const [points, color] of traces) {
+    ? [[data.nominal.ac, "#8fe9cf", []], [prediction, "#c5abff", [6, 4]]]
+    : [[data.nominal.tone.Input, "#ffc694", []], [data.nominal.tone.Output, "#8fe9cf", []]];
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(bounds.left, bounds.top, bounds.right - bounds.left, bounds.bottom - bounds.top);
+  ctx.clip();
+  for (const [points, color, pattern] of traces) {
+    ctx.setLineDash(pattern);
     ctx.strokeStyle = color;
     ctx.lineJoin = "round";
     ctx.lineWidth = 2;
@@ -71,22 +96,52 @@ function drawWaveform(mode) {
     }
     ctx.stroke();
   }
+  ctx.restore();
 }
 
 function init() {
   let mode = "ac";
+  let prediction = [];
+  const resistance = element("resistance");
+  const capacitance = element("capacitance");
+  const bridge = data.nominal.bridge;
   function showMode(next) {
     mode = next;
     const isFrequency = mode === "ac";
     element("frequency-button").setAttribute("aria-pressed", isFrequency);
     element("tone-button").setAttribute("aria-pressed", !isFrequency);
     element("plot-title").textContent = isFrequency ? "Gain (dB)" : "Differential voltage (mV)";
-    element("main-trace").textContent = isFrequency ? "Output / input" : "Output";
-    element("secondary-trace").textContent = isFrequency ? "Nyquist" : "Input";
+    element("main-trace").textContent = isFrequency ? "Saved simulation" : "Saved output";
+    element("secondary-trace").textContent = isFrequency ? "Nyquist" : "Saved input";
+    element("prediction-legend").hidden = !isFrequency;
+    element("estimate").hidden = !isFrequency;
     element("waveform").setAttribute("aria-label", isFrequency
-      ? "Differential gain in decibels versus frequency, with Nyquist marked at 2.5 GHz"
+      ? "Saved and calculated differential gain in decibels versus frequency, with Nyquist marked at 2.5 GHz"
       : "Differential input and output voltage for the settled 2.5 GHz tone");
-    drawWaveform(mode);
+    drawWaveform(mode, prediction);
+  }
+
+  function updateBridge() {
+    const inputs = [resistance, capacitance];
+    const valid = inputs.every(input => input.validity.valid);
+    for (const input of inputs) input.setAttribute("aria-invalid", !input.validity.valid);
+    element("tune-error").hidden = valid;
+    if (!valid) return;
+
+    const rs = resistance.valueAsNumber;
+    const cs = capacitance.valueAsNumber;
+    const gain = (frequencyHz) => calculatedGain(frequencyHz, rs, cs, bridge);
+    prediction = data.nominal.ac.map(([logFrequency]) => [logFrequency, gain(10 ** logFrequency)]);
+    const atNyquist = gain(2.5e9);
+    element("calculated-gain").textContent = format(atNyquist, 2, "dB");
+    element("calculated-boost").textContent = format(atNyquist - gain(1e6), 2, "dB relative to 1 MHz");
+    showMode("ac");
+  }
+
+  function resetBridge() {
+    resistance.value = bridge.resistance;
+    capacitance.value = Math.round(bridge.capacitanceFf);
+    updateBridge();
   }
 
   const selects = ["process", "voltage", "temperature"].map(element);
@@ -125,8 +180,15 @@ function init() {
   for (const profile of ["higher-loss", "lower-loss"]) {
     element(profile).addEventListener("click", () => showReceiver(profile));
   }
-  new ResizeObserver(() => drawWaveform(mode)).observe(element("waveform"));
-  showMode(mode);
+  resistance.addEventListener("input", updateBridge);
+  capacitance.addEventListener("input", updateBridge);
+  element("reset-bridge").addEventListener("click", resetBridge);
+  element("remove-capacitor").addEventListener("click", () => {
+    capacitance.value = 0;
+    updateBridge();
+  });
+  new ResizeObserver(() => drawWaveform(mode, prediction)).observe(element("waveform"));
+  resetBridge();
   showCorner();
   showReceiver("higher-loss");
 }

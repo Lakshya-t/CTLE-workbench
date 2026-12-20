@@ -21,6 +21,32 @@ def read_json(path):
     return json.loads(path.read_bytes())
 
 
+def read_bridge(archive, report_path, case, file_digests):
+    directory = Path(report_path).parent / "runs" / case["run_id"]
+    files = {}
+    for name in ("deck.cir", "metrics.json"):
+        member = (directory / name).as_posix()
+        raw = archive.read(member)
+        if hashlib.sha256(raw).hexdigest() != file_digests[member]:
+            raise ValueError(f"Nominal {name} does not match its digest")
+        files[name] = raw
+    elements = {parts[0]: parts for line in files["deck.cir"].decode().splitlines()
+                if (parts := line.split())}
+    op = json.loads(files["metrics.json"])["operating_point"]
+    pair = sum(name.startswith("Xqp") for name in elements)
+    sink = sum(name.startswith("Xkp") for name in elements)
+    return {
+        "resistance": float(elements["Rs"][-1]),
+        "capacitanceFf": float(elements["Cs"][-1]) * 1e15,
+        "drainResistance": float(elements["Rdp"][-1]),
+        "loadCapacitance": float(elements["Clp"][-1]),
+        "gm": pair * op["qp_gm"],
+        "gmbs": pair * op["qp_gmbs"],
+        "gds": pair * op["qp_gds"],
+        "sinkGds": sink * op["kp_gds"],
+    }
+
+
 def read_nominal():
     index = read_json(EVIDENCE / f"{CLOSEOUT}-index.json")
     path = EVIDENCE / f"{CLOSEOUT}.zip"
@@ -29,14 +55,16 @@ def read_nominal():
     with ZipFile(path) as archive:
         report_path, = (name for name in archive.namelist() if name.endswith("/report.json"))
         raw = archive.read(report_path)
-    if hashlib.sha256(raw).hexdigest() != index["file_sha256"][report_path]:
-        raise ValueError("Nominal report does not match its digest")
-    report = json.loads(raw)
-    if report["status"] != "expected_outcomes_observed":
-        raise ValueError("The nominal or adverse case is unavailable")
-    cases = {case["case"]: case for case in report["cases"]}
+        if hashlib.sha256(raw).hexdigest() != index["file_sha256"][report_path]:
+            raise ValueError("Nominal report does not match its digest")
+        report = json.loads(raw)
+        if report["status"] != "expected_outcomes_observed":
+            raise ValueError("The nominal or adverse case is unavailable")
+        cases = {case["case"]: case for case in report["cases"]}
+        bridge = read_bridge(archive, report_path, cases["op"], index["file_sha256"])
     ac = cases["ac"]["measurements"]
     return {
+        "bridge": bridge,
         "ac": cases["ac"]["curve"]["series"]["Output / input"],
         "tone": {
             name: [point for point in points if 4.4 <= point[0] <= 6.4]
@@ -92,7 +120,7 @@ def main():
             "source": "https://github.com/Lakshya-t/instaEquilizer"}
     script = "window.demoData = " + json.dumps(data, allow_nan=False, separators=(",", ":")) + ";\n"
     args.output.mkdir(parents=True, exist_ok=True)
-    for name in ("index.html", "style.css", "app.js"):
+    for name in ("index.html", "style.css", "app.js", "circuit.svg"):
         shutil.copyfile(ROOT / "web" / name, args.output / name)
     (args.output / "data.js").write_text(script, encoding="utf-8")
     print(f"Built {args.output / 'index.html'} from {len(data['corners'])} archived conditions.")

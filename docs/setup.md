@@ -1,6 +1,6 @@
 # Run and inspect the demo
 
-The [browser demo](https://lakshya-t.github.io/instaEquilizer/) runs entirely in the browser. Its plots and controls use committed Ngspice outputs and replay data.
+The [browser demo](https://lakshya-t.github.io/instaEquilizer/) runs entirely in the browser. The circuit controls recalculate a small-signal prediction with fixed nominal transistor parameters. The reference plots and operating-condition selector use committed Ngspice outputs and replay data.
 
 ## Open an offline copy
 

@@ -91,3 +91,22 @@ canvas { width: 100%; height: 260px; display: block; }
   .legend { gap: 7px; }
   .bars > div { column-gap: 7px; }
 }
+.tuning { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(225px, 1fr); gap: 24px; align-items: center; margin-bottom: 28px; }
+.schematic { margin: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 8px 12px 12px; }
+.schematic img { display: block; width: 100%; height: auto; }
+.schematic figcaption, .tune-field small { color: var(--muted); font-size: .82rem; }
+.tune-field { display: grid; gap: 6px; margin-bottom: 17px; }
+.tune-field label { font-size: .94rem; }
+.tune-field label strong { color: var(--mint); }
+.tune-field input { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--base); color: var(--ink); font: inherit; }
+.tune-field input:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.tune-field input[aria-invalid=true], .field-error { color: var(--amber); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.actions button { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; padding: 6px 10px; font-size: .83rem; }
+.actions button:hover { border-color: var(--mint); }
+.chart-head { margin-bottom: 12px; }
+.chart-head h3 { margin: 0; font-size: 1.2rem; }
+#prediction-legend i { height: 0; border-top: 2px dashed #c5abff; background: none; }
+.legend { flex-wrap: wrap; justify-content: end; }
+.estimate output { font-weight: 700; color: #d9c7ff; }
+@media (max-width: 680px) { .tuning { grid-template-columns: 1fr; gap: 18px; } }

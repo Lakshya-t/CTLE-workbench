@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 360" role="img" aria-labelledby="title description">
+  <title id="title">Source-bridge CTLE schematic</title>
+  <desc id="description">A pair of NMOS input banks sits between resistive drain loads and two NMOS current sinks. The source nodes are joined by Rs and Cs in parallel. A diode-connected reference NMOS sets the sink gates. Each output has a capacitive load to ground.</desc>
+  <defs>
+    <g id="resistor"><path d="M-28 0h6l4-7 7 14 7-14 7 14 7-14 7 14 4-7h7"/></g>
+    <g id="capacitor"><path d="M-22 0h17m10 0h17M-5-9v18M5-9v18"/></g>
+    <g id="ground"><path d="M0 0v6M-10 6h20M-7 10h14M-4 14h8"/></g>
+    <g id="nmos">
+      <path d="M0-24v13h-11m0 22H0v13M-11-14v28m-6-28v28m-15-14h15"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#aabacf" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M110 32H488M123 32v13m223-13v13M488 32v13"/>
+    <use href="#resistor" transform="translate(123 73) rotate(90)"/>
+    <use href="#resistor" transform="translate(346 73) rotate(90)"/>
+    <use href="#resistor" transform="translate(488 73) rotate(90)"/>
+    <path d="M123 101v25m223-25v25m142-25v139h-34v35h2"/>
+    <path d="M123 113H93m253 0h41"/>
+    <use href="#capacitor" x="71" y="113"/><use href="#capacitor" x="409" y="113"/>
+    <use href="#ground" x="49" y="113"/><use href="#ground" x="431" y="113"/>
+    <use href="#nmos" x="123" y="150"/>
+    <use href="#nmos" transform="translate(346 150) scale(-1 1)"/>
+    <path d="M34 150h57m287 0h58"/>
+    <path d="M123 174v77m223-77v77"/>
+    <use href="#nmos" x="123" y="275"/>
+    <use href="#nmos" x="346" y="275"/>
+    <use href="#nmos" x="488" y="275"/>
+    <path d="M488 240v11M91 275H76v52h222v-52h16m-16 52h156v-52"/>
+    <use href="#ground" x="123" y="299"/><use href="#ground" x="346" y="299"/><use href="#ground" x="488" y="299"/>
+  </g>
+  <g fill="none" stroke="#8fe9cf" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M123 205h59m56 0h108M123 235h65m44 0h114"/>
+    <use href="#resistor" x="210" y="205"/>
+    <use href="#capacitor" x="210" y="235"/>
+  </g>
+  <g fill="#aabacf">
+    <circle cx="123" cy="113" r="3"/><circle cx="346" cy="113" r="3"/>
+    <circle cx="298" cy="327" r="3"/><circle cx="454" cy="275" r="3"/><circle cx="488" cy="240" r="3"/>
+  </g>
+  <g fill="#8fe9cf">
+    <circle cx="123" cy="205" r="3"/><circle cx="346" cy="205" r="3"/>
+    <circle cx="123" cy="235" r="3"/><circle cx="346" cy="235" r="3"/>
+  </g>
+  <g fill="#e0e9f5" font-family="system-ui, sans-serif" font-size="14">
+    <text x="110" y="22">VDD</text>
+    <text x="137" y="78">Rd</text><text x="360" y="78">Rd</text><text x="502" y="78">Rb</text>
+    <text x="86" y="104">OUT+</text><text x="356" y="104">OUT−</text>
+    <text x="62" y="135">CL</text><text x="400" y="135">CL</text>
+    <text x="24" y="169">IN+</text><text x="408" y="171">IN−</text>
+    <text x="137" y="150">M+</text><text x="312" y="150">M−</text>
+    <text x="137" y="277">Sink</text><text x="360" y="277">Sink</text>
+    <text x="502" y="277">Ref.</text><text x="488" y="349" text-anchor="end">Bias rail</text>
+  </g>
+  <g fill="#8fe9cf" font-family="system-ui, sans-serif" font-weight="700" font-size="14">
+    <text x="208" y="190" text-anchor="middle">Rs</text><text x="209" y="260" text-anchor="middle">Cs</text>
+  </g>
+</svg>

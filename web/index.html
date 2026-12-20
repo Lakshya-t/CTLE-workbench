@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore the simulated response of a 5 Gb/s analog equalizer and compare 45 operating conditions.">
+  <meta name="description" content="See the 5 Gb/s equalizer circuit, tune its resistor and capacitor, and compare saved simulation results.">
   <meta name="theme-color" content="#131c28">
   <title>instaEquilizer · Demo</title>
   <link rel="stylesheet" href="style.css">
@@ -14,7 +14,7 @@
   <header class="shell masthead">
     <a class="brand" href="./" aria-label="instaEquilizer home"><span class="mark" aria-hidden="true">∿</span>instaEquilizer</a>
     <nav aria-label="Explore demo">
-      <a href="#response">Frequency response</a>
+      <a href="#response">Circuit &amp; tuning</a>
       <a href="#corners">Operating conditions</a>
       <a href="#receiver">Receiver</a>
     </nav>
@@ -23,25 +23,54 @@
     <section class="intro" aria-labelledby="title">
       <div>
         <p class="label">5 Gb/s NRZ <span> / </span> Analog equalizer</p>
-        <h1 id="title">Equalizing a<br>serial signal.</h1>
-        <p>A differential circuit that boosts high frequencies to compensate for channel loss. Explore its frequency response and see how it behaves as process, voltage, and temperature change.</p>
+        <h1 id="title">How the equalizer<br>shapes a signal.</h1>
+        <p>Fast links can blur the transitions between 1s and 0s. This circuit boosts the higher frequencies that help those transitions stay sharp. Change two components below to see how the response changes.</p>
       </div>
       <aside aria-label="Simulation scope">
         <div><strong>2.5 <small>GHz</small></strong><span>Nyquist frequency</span></div>
         <div><strong id="coverage">45</strong><span>Operating conditions</span></div>
-        <p>Recorded schematic simulations with SKY130A device models. Controls explore saved results.</p>
+        <p>Circuit predictions and recorded SKY130A simulations.</p>
       </aside>
     </section>
 
-    <noscript><p class="notice">Enable JavaScript to explore the saved plots and measurements.</p></noscript>
+    <noscript><p class="notice">Enable JavaScript to tune the circuit and explore its results.</p></noscript>
     <p class="notice" id="data-error" hidden>Measurements could not be loaded. Open the complete demo build.</p>
 
     <section class="panel response" id="response" aria-labelledby="response-title">
       <div class="section-head">
         <div>
           <p class="label">Nominal bridge · v1</p>
-          <h2 id="response-title">Frequency response</h2>
-          <p>Differential output gain at 1.8 V and 27 °C.</p>
+          <h2 id="response-title">Circuit &amp; tuning</h2>
+          <p>The highlighted resistor and capacitor connect the two sides of the input pair.</p>
+        </div>
+      </div>
+      <div class="tuning">
+        <figure class="schematic">
+          <img src="circuit.svg" width="570" height="360" alt="CTLE circuit. Two input transistors feed resistive loads. Rs and Cs connect their source nodes in parallel. A bias reference sets the two NMOS current sinks.">
+          <figcaption>Nominal CTLE schematic. Each transistor symbol represents a bank. Device bodies connect to ground.</figcaption>
+        </figure>
+        <div>
+          <div class="tune-field">
+            <label for="resistance">Bridge resistor <strong>Rs (Ω)</strong></label>
+            <input id="resistance" type="number" min="100" max="1500" step="1" required>
+            <small>100–1500 Ω. Changes how much low frequencies are reduced.</small>
+          </div>
+          <div class="tune-field">
+            <label for="capacitance">Bridge capacitor <strong>Cs (fF)</strong></label>
+            <input id="capacitance" type="number" min="0" max="1500" step="1" required>
+            <small>0–1500 fF. Changes where the boost begins. Try zero.</small>
+          </div>
+          <p class="field-error" id="tune-error" role="status" hidden>Enter both values within the ranges shown. The plot shows the last valid values.</p>
+          <div class="actions">
+            <button type="button" id="remove-capacitor">Remove capacitor</button>
+            <button type="button" id="reset-bridge">Reset values</button>
+          </div>
+        </div>
+      </div>
+      <div class="section-head chart-head">
+        <div>
+          <h3>Frequency response and tone</h3>
+          <p>The dashed curve updates as you type. The solid curve is the original Ngspice run.</p>
         </div>
         <div class="switch" role="group" aria-label="Nominal plot">
           <button type="button" id="frequency-button" aria-pressed="true">AC response</button>
@@ -51,14 +80,16 @@
       <div class="plot">
         <div class="plot-heading">
           <span id="plot-title">Gain (dB)</span>
-          <div class="legend"><span><i></i><span id="main-trace">Output / input</span></span><span id="secondary"><i></i><span id="secondary-trace">Nyquist</span></span></div>
+          <div class="legend"><span><i></i><span id="main-trace">Saved simulation</span></span><span id="secondary"><i></i><span id="secondary-trace">Nyquist</span></span><span id="prediction-legend"><i></i>Calculated</span></div>
         </div>
         <canvas id="waveform" role="img" aria-label="Differential gain in decibels versus frequency"></canvas>
       </div>
+      <p class="detail estimate" id="estimate" aria-live="polite"><strong>Calculated gain at 2.5 GHz</strong> <output id="calculated-gain">—</output> · <span id="calculated-boost"></span></p>
+      <p class="detail">The calculation uses a small-signal circuit model at the original bias. The tone, power, operating conditions and eye openings below come from saved simulations.</p>
       <dl class="stats">
-        <div><dt>Gain at Nyquist</dt><dd id="nominal-gain">—</dd></div>
-        <div><dt>Peak frequency</dt><dd id="nominal-peak">—</dd></div>
-        <div><dt>DC power, including bias</dt><dd id="nominal-power">—</dd></div>
+        <div><dt>Saved gain at Nyquist</dt><dd id="nominal-gain">—</dd></div>
+        <div><dt>Saved peak frequency</dt><dd id="nominal-peak">—</dd></div>
+        <div><dt>Saved DC power, including bias</dt><dd id="nominal-power">—</dd></div>
       </dl>
     </section>
 
