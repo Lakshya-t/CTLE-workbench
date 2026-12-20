@@ -1,4 +1,4 @@
-# instaEquilizer
+# CTLE Workbench
 
 A 5 Gb/s continuous-time linear equalizer (CTLE) built and tested in Ngspice with SKY130A device models. It compensates for channel loss by boosting high-frequency components of a serial signal.
 
