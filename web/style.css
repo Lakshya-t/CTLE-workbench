@@ -108,5 +108,14 @@ canvas { width: 100%; height: 260px; display: block; }
 .chart-head h3 { margin: 0; font-size: 1.2rem; }
 #prediction-legend i { height: 0; border-top: 2px dashed #c5abff; background: none; }
 .legend { flex-wrap: wrap; justify-content: end; }
-.estimate output { font-weight: 700; color: #d9c7ff; }
 @media (max-width: 680px) { .tuning { grid-template-columns: 1fr; gap: 18px; } }
+.actions .apply-button { border-color: var(--mint); background: var(--mint); color: var(--base); font-weight: 700; }
+.actions .apply-button:hover { background: #b7f3e2; }
+.pending-settings { color: var(--amber); }
+.applied-result { margin-top: 16px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+.applied-result p { margin: 0; font-size: .86rem; color: var(--ink); }
+.applied-result dl { display: grid; gap: 5px; margin: 8px 0 6px; }
+.applied-result dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.applied-result dt, .applied-result a { color: var(--muted); font-size: .82rem; }
+.applied-result dd { margin: 0; white-space: nowrap; color: #d9c7ff; font: 700 .91rem ui-monospace, monospace; }
+#response-plot { scroll-margin-top: 16px; }

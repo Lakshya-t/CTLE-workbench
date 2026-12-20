@@ -2,7 +2,7 @@
 
 A 5 Gb/s continuous-time linear equalizer (CTLE) built and tested in Ngspice with SKY130A device models. It compensates for channel loss by boosting high-frequency components of a serial signal.
 
-**[Open the browser demo](https://lakshya-t.github.io/instaEquilizer/)**. No download or installation is needed. See the CTLE schematic, change its bridge resistor and capacitor, and compare the calculated response with the original simulation. Explore 45 saved operating conditions or compare the eye opening on two channels. To run new simulations, use the local setup below.
+**[Open the browser demo](https://lakshya-t.github.io/instaEquilizer/)**. No download or installation is needed. See the CTLE schematic, enter bridge resistor and capacitor values, select **Apply settings**, and compare the calculated response with the original simulation. Explore 45 saved operating conditions or compare the eye opening on two channels. To run new simulations, use the local setup below.
 
 ## What’s built
 

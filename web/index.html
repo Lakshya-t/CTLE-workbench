@@ -24,7 +24,7 @@
       <div>
         <p class="label">5 Gb/s NRZ <span> / </span> Analog equalizer</p>
         <h1 id="title">How the equalizer<br>shapes a signal.</h1>
-        <p>Fast links can blur the transitions between 1s and 0s. This circuit boosts the higher frequencies that help those transitions stay sharp. Change two components below to see how the response changes.</p>
+        <p>Fast links can blur the transitions between 1s and 0s. This circuit boosts the higher frequencies that help those transitions stay sharp. Choose two component values and apply them to see how the response changes.</p>
       </div>
       <aside aria-label="Simulation scope">
         <div><strong>2.5 <small>GHz</small></strong><span>Nyquist frequency</span></div>
@@ -41,7 +41,7 @@
         <div>
           <p class="label">Nominal bridge · v1</p>
           <h2 id="response-title">Circuit &amp; tuning</h2>
-          <p>The highlighted resistor and capacitor connect the two sides of the input pair.</p>
+          <p>Enter the highlighted resistor and capacitor values, then select <strong>Apply settings</strong> to update the prediction.</p>
         </div>
       </div>
       <div class="tuning">
@@ -49,7 +49,7 @@
           <img src="circuit.svg" width="570" height="360" alt="CTLE circuit. Two input transistors feed resistive loads. Rs and Cs connect their source nodes in parallel. A bias reference sets the two NMOS current sinks.">
           <figcaption>Nominal CTLE schematic. Each transistor symbol represents a bank. Device bodies connect to ground.</figcaption>
         </figure>
-        <div>
+        <form id="bridge-settings" novalidate>
           <div class="tune-field">
             <label for="resistance">Bridge resistor <strong>Rs (Ω)</strong></label>
             <input id="resistance" type="number" min="100" max="1500" step="1" required>
@@ -60,17 +60,29 @@
             <input id="capacitance" type="number" min="0" max="1500" step="1" required>
             <small>0–1500 fF. Changes where the boost begins. Try zero.</small>
           </div>
-          <p class="field-error" id="tune-error" role="status" hidden>Enter both values within the ranges shown. The plot shows the last valid values.</p>
+          <p class="field-error" id="tune-error" hidden>Use a whole number in the range shown for each field.</p>
           <div class="actions">
+            <button type="submit" class="apply-button">Apply settings</button>
             <button type="button" id="remove-capacitor">Remove capacitor</button>
             <button type="button" id="reset-bridge">Reset values</button>
           </div>
-        </div>
+          <p id="tune-pending" class="detail pending-settings" hidden>Unapplied changes. Select Apply settings to update the result.</p>
+          <div class="applied-result">
+            <div role="status" aria-atomic="true">
+              <p id="applied-settings"></p>
+              <dl>
+                <div><dt>Calculated gain at 2.5 GHz</dt><dd id="calculated-gain">—</dd></div>
+                <div><dt>Change from calculated default</dt><dd id="calculated-change">—</dd></div>
+              </dl>
+            </div>
+            <a href="#response-plot">See the graph</a>
+          </div>
+        </form>
       </div>
-      <div class="section-head chart-head">
+      <div class="section-head chart-head" id="response-plot">
         <div>
           <h3>Frequency response and tone</h3>
-          <p>The dashed curve updates as you type. The solid curve is the original Ngspice run.</p>
+          <p>The dashed curve shows the applied settings. The solid curve is the original Ngspice run.</p>
         </div>
         <div class="switch" role="group" aria-label="Nominal plot">
           <button type="button" id="frequency-button" aria-pressed="true">AC response</button>
@@ -84,7 +96,6 @@
         </div>
         <canvas id="waveform" role="img" aria-label="Differential gain in decibels versus frequency"></canvas>
       </div>
-      <p class="detail estimate" id="estimate" aria-live="polite"><strong>Calculated gain at 2.5 GHz</strong> <output id="calculated-gain">—</output> · <span id="calculated-boost"></span></p>
       <p class="detail">The calculation uses a small-signal circuit model at the original bias. The tone, power, operating conditions and eye openings below come from saved simulations.</p>
       <dl class="stats">
         <div><dt>Saved gain at Nyquist</dt><dd id="nominal-gain">—</dd></div>

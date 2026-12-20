@@ -105,6 +105,9 @@ function init() {
   const resistance = element("resistance");
   const capacitance = element("capacitance");
   const bridge = data.nominal.bridge;
+  const tuningInputs = [resistance, capacitance];
+  const defaultGain = calculatedGain(2.5e9, bridge.resistance, bridge.capacitanceFf, bridge);
+  let applied = [bridge.resistance, bridge.capacitanceFf];
   function showMode(next) {
     mode = next;
     const isFrequency = mode === "ac";
@@ -114,27 +117,37 @@ function init() {
     element("main-trace").textContent = isFrequency ? "Saved simulation" : "Saved output";
     element("secondary-trace").textContent = isFrequency ? "Nyquist" : "Saved input";
     element("prediction-legend").hidden = !isFrequency;
-    element("estimate").hidden = !isFrequency;
     element("waveform").setAttribute("aria-label", isFrequency
       ? "Saved and calculated differential gain in decibels versus frequency, with Nyquist marked at 2.5 GHz"
       : "Differential input and output voltage for the settled 2.5 GHz tone");
     drawWaveform(mode, prediction);
   }
 
+  function showPendingSettings() {
+    element("tune-pending").hidden = tuningInputs.every((input, index) => input.valueAsNumber === applied[index]);
+  }
+
   function updateBridge() {
-    const inputs = [resistance, capacitance];
-    const valid = inputs.every(input => input.validity.valid);
-    for (const input of inputs) input.setAttribute("aria-invalid", !input.validity.valid);
-    element("tune-error").hidden = valid;
-    if (!valid) return;
+    const invalid = tuningInputs.find(input => !input.validity.valid);
+    for (const input of tuningInputs) input.setAttribute("aria-invalid", !input.validity.valid);
+    element("tune-error").hidden = !invalid;
+    if (invalid) {
+      invalid.focus();
+      invalid.reportValidity();
+      return;
+    }
 
     const rs = resistance.valueAsNumber;
     const cs = capacitance.valueAsNumber;
+    applied = [rs, cs];
+    showPendingSettings();
     const gain = (frequencyHz) => calculatedGain(frequencyHz, rs, cs, bridge);
     prediction = data.nominal.ac.map(([logFrequency]) => [logFrequency, gain(10 ** logFrequency)]);
     const atNyquist = gain(2.5e9);
+    const change = atNyquist - defaultGain;
+    element("applied-settings").textContent = `Applied ${rs} Ω and ${cs} fF`;
     element("calculated-gain").textContent = format(atNyquist, 2, "dB");
-    element("calculated-boost").textContent = format(atNyquist - gain(1e6), 2, "dB relative to 1 MHz");
+    element("calculated-change").textContent = (change >= 0.005 ? "+" : "") + format(change, 2, "dB");
     showMode("ac");
   }
 
@@ -180,8 +193,11 @@ function init() {
   for (const profile of ["higher-loss", "lower-loss"]) {
     element(profile).addEventListener("click", () => showReceiver(profile));
   }
-  resistance.addEventListener("input", updateBridge);
-  capacitance.addEventListener("input", updateBridge);
+  element("bridge-settings").addEventListener("submit", (event) => {
+    event.preventDefault();
+    updateBridge();
+  });
+  for (const input of tuningInputs) input.addEventListener("input", showPendingSettings);
   element("reset-bridge").addEventListener("click", resetBridge);
   element("remove-capacitor").addEventListener("click", () => {
     capacitance.value = 0;
