@@ -19,6 +19,7 @@ The reconstruction uses an isolated Python package under `research/instaequilize
 - [Differential RC simulation protocol](research/rc-protocol.md)
 - [Attribution and licensing](THIRD_PARTY_NOTICES.md)
 
+- [Schematic research handoff](research/handoff.md)
 - [Live schematic demo](research/demonstration.md)
 - [Archived raw Ngspice evidence](research/evidence/README.md)
 - [Bridge CTLE derivation](research/theory.md)
@@ -33,4 +34,4 @@ Increasing the input common mode to 1.30 V cleared the OP compliance guard at al
 - [Automated verification map](research/verification.md)
 - [Five-method optimization pilot](research/bias-pilot-results.md)
 - [Device variation probes](research/statistical-results.md)
-- [Interim technical report](research/report.md)
+- [Technical report](research/report.md)

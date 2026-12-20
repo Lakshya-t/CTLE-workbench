@@ -1,6 +1,6 @@
 # SKY130A continuous-time linear equalizer reconstruction
 
-The reconstruction investigates automated sizing of a continuous-time linear equalizer (CTLE) for 5 Gb/s NRZ. A canonical source-bridge circuit with finite-compliance mirror bias achieved valid nominal operation. The first bridge failed a 50 mV current-sink guard at five hot corners. Raising its input common mode from 1.20 V to 1.30 V moved the minimum DC sink reserve from 13.90 mV to 92.97 mV across the same 45-point OP/AC grid. The revised receiver experiments show a channel-dependent eye change. The optimization results remain limited to the declared integration pilots. [Progress and gate status](../PROGRESS.md)
+The reconstruction investigates automated sizing of a continuous-time linear equalizer (CTLE) for 5 Gb/s NRZ. A canonical source-bridge circuit with finite-compliance mirror bias achieved valid nominal operation. The first bridge failed a 50 mV current-sink guard at five hot corners. Raising its input common mode from 1.20 V to 1.30 V moved the minimum DC sink reserve from 13.90 mV to 92.97 mV across the same 45-point OP/AC grid. All 180 direct-drive stress analyses on that grid independently replayed, with 73.863 mV minimum tone reserve. The revised receiver experiments show a channel-dependent eye change. The optimization results remain limited to the declared integration pilots. [Progress and gate status](../PROGRESS.md)
 
 ## Historical reference and authenticity
 
@@ -26,7 +26,7 @@ The model predicts an intended high-frequency boost. Extracted operating-point c
 | v2, nominal TT, 1.80 V, 27 °C | 201.08 mV under tone | −55.518 dBc | 0.30679 mVrms |
 | v2, FS, 1.89 V, 125 °C | 73.86 mV under tone | −58.208 dBc | 0.33903 mVrms |
 
-HD3 uses 2.5 GHz and a 100 mV peak differential input at two time resolutions. Noise is input-referred and integrated from 100 kHz to 2.5 GHz. The revised OP power ranged from 3.267 to 4.883 mW across the grid, with bias included. [Measurement protocol](measurement-protocol.md) · [Grid results](bias-grid-results.md) · [Hot-corner replay](bias-stress-results.md)
+HD3 uses 2.5 GHz and a 100 mV peak differential input at two time resolutions. Noise is input-referred and integrated from 100 kHz to 2.5 GHz. The revised OP power ranged from 3.267 to 4.883 mW across the grid, with bias included. [Measurement protocol](measurement-protocol.md) · [Grid results](bias-grid-results.md) · [Hot-corner replay](bias-stress-results.md) · [Complete direct-drive sweep](full-stress-checkpoints.md)
 
 ![Smaller sink reserve across both measured 45-corner grids](evidence/bias-grid-sink-reserve.png)
 
