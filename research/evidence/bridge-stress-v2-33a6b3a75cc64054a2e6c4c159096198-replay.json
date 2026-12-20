@@ -1,0 +1,1314 @@
+{
+  "experiment_id": "bridge-stress-v2-33a6b3a75cc64054a2e6c4c159096198",
+  "direct_drive_corners": 45,
+  "valid_corners": 45,
+  "full_direct_drive_grid": true,
+  "verified_runs": 180,
+  "corners": [
+    {
+      "corner": {
+        "process": "tt",
+        "temp_c": 0,
+        "vdd_v": 1.71
+      },
+      "status": "valid",
+      "min_margin_v": 0.22140494634517907,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -54.046805016173934,
+            -54.04680388832488
+          ],
+          "fundamental_peak_v": 0.12784097574814082
+        },
+        {
+          "fft_dbc": [
+            -54.038651140478144,
+            -54.038651082397735
+          ],
+          "fundamental_peak_v": 0.1278462035066369
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.00029657791253822973,
+        "output_noise_v_rms": 0.0003215455039741817
+      }
+    },
+    {
+      "corner": {
+        "process": "tt",
+        "temp_c": 27,
+        "vdd_v": 1.71
+      },
+      "status": "valid",
+      "min_margin_v": 0.21236231478475068,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -54.36687005126737,
+            -54.366869196131674
+          ],
+          "fundamental_peak_v": 0.1252890885211849
+        },
+        {
+          "fft_dbc": [
+            -54.35859195155438,
+            -54.358591920696384
+          ],
+          "fundamental_peak_v": 0.12529443845137067
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.00030593171112726884,
+        "output_noise_v_rms": 0.00032949591525295504
+      }
+    },
+    {
+      "corner": {
+        "process": "tt",
+        "temp_c": 125,
+        "vdd_v": 1.71
+      },
+      "status": "valid",
+      "min_margin_v": 0.1758567682118285,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -55.34573259601772,
+            -55.34573284707267
+          ],
+          "fundamental_peak_v": 0.11672394217616573
+        },
+        {
+          "fft_dbc": [
+            -55.33703273220464,
+            -55.33703273409499
+          ],
+          "fundamental_peak_v": 0.11672962511225768
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0003412100326196289,
+        "output_noise_v_rms": 0.0003574977869628544
+      }
+    },
+    {
+      "corner": {
+        "process": "tt",
+        "temp_c": 0,
+        "vdd_v": 1.8
+      },
+      "status": "valid",
+      "min_margin_v": 0.21081800724947003,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -55.25579734687889,
+            -55.25579559162162
+          ],
+          "fundamental_peak_v": 0.1321821388366622
+        },
+        {
+          "fft_dbc": [
+            -55.24783245771596,
+            -55.24783236554677
+          ],
+          "fundamental_peak_v": 0.1321871742252949
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0002979543343186209,
+        "output_noise_v_rms": 0.0003291764052350401
+      }
+    },
+    {
+      "corner": {
+        "process": "tt",
+        "temp_c": 27,
+        "vdd_v": 1.8
+      },
+      "status": "valid",
+      "min_margin_v": 0.2010747313008083,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -55.5263924486344,
+            -55.526391043665804
+          ],
+          "fundamental_peak_v": 0.12955450200413993
+        },
+        {
+          "fft_dbc": [
+            -55.51829707862161,
+            -55.518297023157935
+          ],
+          "fundamental_peak_v": 0.12955968307279658
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0003067820601470391,
+        "output_noise_v_rms": 0.00033682289084283854
+      }
+    },
+    {
+      "corner": {
+        "process": "tt",
+        "temp_c": 125,
+        "vdd_v": 1.8
+      },
+      "status": "valid",
+      "min_margin_v": 0.16209392052938312,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -56.338919309024156,
+            -56.33891913325052
+          ],
+          "fundamental_peak_v": 0.12080182585290747
+        },
+        {
+          "fft_dbc": [
+            -56.33038339158543,
+            -56.33038338954454
+          ],
+          "fundamental_peak_v": 0.12080741274710262
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.00034023069405109715,
+        "output_noise_v_rms": 0.000364109740500929
+      }
+    },
+    {
+      "corner": {
+        "process": "tt",
+        "temp_c": 0,
+        "vdd_v": 1.89
+      },
+      "status": "valid",
+      "min_margin_v": 0.20081395710820651,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -56.41280532369984,
+            -56.41280288746267
+          ],
+          "fundamental_peak_v": 0.13612824037047996
+        },
+        {
+          "fft_dbc": [
+            -56.40501470924416,
+            -56.405014604272665
+          ],
+          "fundamental_peak_v": 0.13613308067163396
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0002992412159204359,
+        "output_noise_v_rms": 0.0003362463631756223
+      }
+    },
+    {
+      "corner": {
+        "process": "tt",
+        "temp_c": 27,
+        "vdd_v": 1.89
+      },
+      "status": "valid",
+      "min_margin_v": 0.19039022453916868,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -56.636488677807506,
+            -56.63648663341214
+          ],
+          "fundamental_peak_v": 0.1334410412702092
+        },
+        {
+          "fft_dbc": [
+            -56.628562989378764,
+            -56.628562883017544
+          ],
+          "fundamental_peak_v": 0.13344604871800553
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0003075693446260049,
+        "output_noise_v_rms": 0.00034359038979693974
+      }
+    },
+    {
+      "corner": {
+        "process": "tt",
+        "temp_c": 125,
+        "vdd_v": 1.89
+      },
+      "status": "valid",
+      "min_margin_v": 0.14900991441462616,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -57.29204539611353,
+            -57.292044763422034
+          ],
+          "fundamental_peak_v": 0.12454189892769668
+        },
+        {
+          "fft_dbc": [
+            -57.28366257744784,
+            -57.28366256081355
+          ],
+          "fundamental_peak_v": 0.12454737898810293
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.00033923020105901773,
+        "output_noise_v_rms": 0.0003701073777773292
+      }
+    },
+    {
+      "corner": {
+        "process": "ss",
+        "temp_c": 0,
+        "vdd_v": 1.71
+      },
+      "status": "valid",
+      "min_margin_v": 0.16419457191340348,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -54.59268997232523,
+            -54.59268993462003
+          ],
+          "fundamental_peak_v": 0.12089424371472304
+        },
+        {
+          "fft_dbc": [
+            -54.58394852940792,
+            -54.58394863806643
+          ],
+          "fundamental_peak_v": 0.1209000889286319
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.00029720227815715637,
+        "output_noise_v_rms": 0.00031563431676507925
+      }
+    },
+    {
+      "corner": {
+        "process": "ss",
+        "temp_c": 27,
+        "vdd_v": 1.71
+      },
+      "status": "valid",
+      "min_margin_v": 0.1555506098435754,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -55.038831472785645,
+            -55.03883170491502
+          ],
+          "fundamental_peak_v": 0.1184361804441903
+        },
+        {
+          "fft_dbc": [
+            -55.0299889207097,
+            -55.02998893972706
+          ],
+          "fundamental_peak_v": 0.1184421040819202
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0003070849513979984,
+        "output_noise_v_rms": 0.00032381835212443483
+      }
+    },
+    {
+      "corner": {
+        "process": "ss",
+        "temp_c": 125,
+        "vdd_v": 1.71
+      },
+      "status": "valid",
+      "min_margin_v": 0.12023553952450963,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -56.039888613089595,
+            -56.039889892754864
+          ],
+          "fundamental_peak_v": 0.1109343846063831
+        },
+        {
+          "fft_dbc": [
+            -56.030705064644586,
+            -56.030705101976054
+          ],
+          "fundamental_peak_v": 0.11094050652755606
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0003429113130886984,
+        "output_noise_v_rms": 0.0003529584855844959
+      }
+    },
+    {
+      "corner": {
+        "process": "ss",
+        "temp_c": 0,
+        "vdd_v": 1.8
+      },
+      "status": "valid",
+      "min_margin_v": 0.15209705574818233,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -55.82804325500912,
+            -55.82804277664273
+          ],
+          "fundamental_peak_v": 0.1250808152868838
+        },
+        {
+          "fft_dbc": [
+            -55.8194890021025,
+            -55.81948899292931
+          ],
+          "fundamental_peak_v": 0.12508652988705557
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0002977711647660339,
+        "output_noise_v_rms": 0.00032259783431879335
+      }
+    },
+    {
+      "corner": {
+        "process": "ss",
+        "temp_c": 27,
+        "vdd_v": 1.8
+      },
+      "status": "valid",
+      "min_margin_v": 0.14273074430142066,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -56.236246401424445,
+            -56.23624625382996
+          ],
+          "fundamental_peak_v": 0.12252072773847936
+        },
+        {
+          "fft_dbc": [
+            -56.2275838621817,
+            -56.22758385882605
+          ],
+          "fundamental_peak_v": 0.12252654200835059
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0003070982881198715,
+        "output_noise_v_rms": 0.0003304666572069791
+      }
+    },
+    {
+      "corner": {
+        "process": "ss",
+        "temp_c": 125,
+        "vdd_v": 1.8
+      },
+      "status": "valid",
+      "min_margin_v": 0.10493240355687222,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -57.08766420256717,
+            -57.08766524073289
+          ],
+          "fundamental_peak_v": 0.11480065564977042
+        },
+        {
+          "fft_dbc": [
+            -57.078650327029465,
+            -57.078650473331514
+          ],
+          "fundamental_peak_v": 0.11480672874923478
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0003408623743908569,
+        "output_noise_v_rms": 0.00035879113667738145
+      }
+    },
+    {
+      "corner": {
+        "process": "ss",
+        "temp_c": 0,
+        "vdd_v": 1.89
+      },
+      "status": "valid",
+      "min_margin_v": 0.14065846169537682,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -57.013912635927056,
+            -57.01391167961741
+          ],
+          "fundamental_peak_v": 0.1288642264525261
+        },
+        {
+          "fft_dbc": [
+            -57.00552992527421,
+            -57.005529811432
+          ],
+          "fundamental_peak_v": 0.12886980237615384
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0002982030931784899,
+        "output_noise_v_rms": 0.00032894892648616754
+      }
+    },
+    {
+      "corner": {
+        "process": "ss",
+        "temp_c": 27,
+        "vdd_v": 1.89
+      },
+      "status": "valid",
+      "min_margin_v": 0.13059326567257165,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -57.38687323282739,
+            -57.386872623212504
+          ],
+          "fundamental_peak_v": 0.12621880456914328
+        },
+        {
+          "fft_dbc": [
+            -57.37837695553422,
+            -57.37837694836298
+          ],
+          "fundamental_peak_v": 0.1262245003779406
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0003069862950015333,
+        "output_noise_v_rms": 0.0003364972125403112
+      }
+    },
+    {
+      "corner": {
+        "process": "ss",
+        "temp_c": 125,
+        "vdd_v": 1.89
+      },
+      "status": "valid",
+      "min_margin_v": 0.09041055015598914,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -58.09898225051618,
+            -58.09898301903905
+          ],
+          "fundamental_peak_v": 0.1183142554116157
+        },
+        {
+          "fft_dbc": [
+            -58.090125213366186,
+            -58.090125225616646
+          ],
+          "fundamental_peak_v": 0.11832026569931639
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0003386578882440575,
+        "output_noise_v_rms": 0.00036391322932017764
+      }
+    },
+    {
+      "corner": {
+        "process": "ff",
+        "temp_c": 0,
+        "vdd_v": 1.71
+      },
+      "status": "valid",
+      "min_margin_v": 0.2835417580530165,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -53.56196580161453,
+            -53.56196365426407
+          ],
+          "fundamental_peak_v": 0.1346685325256775
+        },
+        {
+          "fft_dbc": [
+            -53.55450785325152,
+            -53.554507761632976
+          ],
+          "fundamental_peak_v": 0.13467290221896425
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.00029596068701756654,
+        "output_noise_v_rms": 0.00032667097449626416
+      }
+    },
+    {
+      "corner": {
+        "process": "ff",
+        "temp_c": 27,
+        "vdd_v": 1.71
+      },
+      "status": "valid",
+      "min_margin_v": 0.27367242187349344,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -53.89857518752875,
+            -53.89857330493903
+          ],
+          "fundamental_peak_v": 0.1313481377269528
+        },
+        {
+          "fft_dbc": [
+            -53.890942026504035,
+            -53.890941900195145
+          ],
+          "fundamental_peak_v": 0.1313526871256752
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.00030528073080269945,
+        "output_noise_v_rms": 0.0003335849985094472
+      }
+    },
+    {
+      "corner": {
+        "process": "ff",
+        "temp_c": 125,
+        "vdd_v": 1.71
+      },
+      "status": "valid",
+      "min_margin_v": 0.23474907826239463,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -55.22374055148684,
+            -55.22373980532742
+          ],
+          "fundamental_peak_v": 0.12008110054872129
+        },
+        {
+          "fft_dbc": [
+            -55.21554746099093,
+            -55.215547473584124
+          ],
+          "fundamental_peak_v": 0.12008614117682492
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0003412187628270295,
+        "output_noise_v_rms": 0.0003577780294421464
+      }
+    },
+    {
+      "corner": {
+        "process": "ff",
+        "temp_c": 0,
+        "vdd_v": 1.8
+      },
+      "status": "valid",
+      "min_margin_v": 0.2746400489148934,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -54.701147803001184,
+            -54.701144993663945
+          ],
+          "fundamental_peak_v": 0.1393404846044305
+        },
+        {
+          "fft_dbc": [
+            -54.69389213483179,
+            -54.693892017351786
+          ],
+          "fundamental_peak_v": 0.1393446042044944
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0002977534134660954,
+        "output_noise_v_rms": 0.0003351300896716436
+      }
+    },
+    {
+      "corner": {
+        "process": "ff",
+        "temp_c": 27,
+        "vdd_v": 1.8
+      },
+      "status": "valid",
+      "min_margin_v": 0.26408871835939585,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -54.98392447382684,
+            -54.98392196674096
+          ],
+          "fundamental_peak_v": 0.13593677549451538
+        },
+        {
+          "fft_dbc": [
+            -54.97648291042082,
+            -54.9764828287132
+          ],
+          "fundamental_peak_v": 0.1359411041382058
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0003065527463867997,
+        "output_noise_v_rms": 0.00034172639425078164
+      }
+    },
+    {
+      "corner": {
+        "process": "ff",
+        "temp_c": 125,
+        "vdd_v": 1.8
+      },
+      "status": "valid",
+      "min_margin_v": 0.22272447134508655,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -56.156246853057965,
+            -56.156245585490836
+          ],
+          "fundamental_peak_v": 0.12437682937887393
+        },
+        {
+          "fft_dbc": [
+            -56.14821595551903,
+            -56.1482158966423
+          ],
+          "fundamental_peak_v": 0.12438174169808823
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0003407715043638504,
+        "output_noise_v_rms": 0.00036514022973233804
+      }
+    },
+    {
+      "corner": {
+        "process": "ff",
+        "temp_c": 0,
+        "vdd_v": 1.89
+      },
+      "status": "valid",
+      "min_margin_v": 0.2662441624608969,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -55.78339853856298,
+            -55.783394996386654
+          ],
+          "fundamental_peak_v": 0.14363801585554448
+        },
+        {
+          "fft_dbc": [
+            -55.776332162062225,
+            -55.776332017523615
+          ],
+          "fundamental_peak_v": 0.1436418872556883
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0002994639031096989,
+        "output_noise_v_rms": 0.00034306522653800166
+      }
+    },
+    {
+      "corner": {
+        "process": "ff",
+        "temp_c": 27,
+        "vdd_v": 1.89
+      },
+      "status": "valid",
+      "min_margin_v": 0.2550271996734639,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -56.01595752886993,
+            -56.01595434353779
+          ],
+          "fundamental_peak_v": 0.14016805211769012
+        },
+        {
+          "fft_dbc": [
+            -56.00869530575663,
+            -56.008695168838884
+          ],
+          "fundamental_peak_v": 0.1401721589459805
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.00030777793886396467,
+        "output_noise_v_rms": 0.0003493508315206955
+      }
+    },
+    {
+      "corner": {
+        "process": "ff",
+        "temp_c": 125,
+        "vdd_v": 1.89
+      },
+      "status": "valid",
+      "min_margin_v": 0.21128563047451054,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -57.046449144289554,
+            -57.04644733253522
+          ],
+          "fundamental_peak_v": 0.12836363288378605
+        },
+        {
+          "fft_dbc": [
+            -57.03856850628573,
+            -57.03856844127358
+          ],
+          "fundamental_peak_v": 0.12836840854659684
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0003403576766900945,
+        "output_noise_v_rms": 0.00037196061439685306
+      }
+    },
+    {
+      "corner": {
+        "process": "sf",
+        "temp_c": 0,
+        "vdd_v": 1.71
+      },
+      "status": "valid",
+      "min_margin_v": 0.295352078155365,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -53.82554801675426,
+            -53.825545708755264
+          ],
+          "fundamental_peak_v": 0.1352355351151703
+        },
+        {
+          "fft_dbc": [
+            -53.81814203161827,
+            -53.81814193381068
+          ],
+          "fundamental_peak_v": 0.13523982499252127
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.00029465708911333675,
+        "output_noise_v_rms": 0.0003261100231522042
+      }
+    },
+    {
+      "corner": {
+        "process": "sf",
+        "temp_c": 27,
+        "vdd_v": 1.71
+      },
+      "status": "valid",
+      "min_margin_v": 0.28538697942421676,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -54.13080273953906,
+            -54.1308007106139
+          ],
+          "fundamental_peak_v": 0.1319968716840872
+        },
+        {
+          "fft_dbc": [
+            -54.12322363719188,
+            -54.123223528132094
+          ],
+          "fundamental_peak_v": 0.13200134500739266
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0003040106948196732,
+        "output_noise_v_rms": 0.00033323261407796966
+      }
+    },
+    {
+      "corner": {
+        "process": "sf",
+        "temp_c": 125,
+        "vdd_v": 1.71
+      },
+      "status": "valid",
+      "min_margin_v": 0.24616976256957224,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -55.374202871072235,
+            -55.37420197037775
+          ],
+          "fundamental_peak_v": 0.12091591863717538
+        },
+        {
+          "fft_dbc": [
+            -55.36607151819125,
+            -55.36607148384203
+          ],
+          "fundamental_peak_v": 0.12092090107385002
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.00033994237512024794,
+        "output_noise_v_rms": 0.00035797027025862325
+      }
+    },
+    {
+      "corner": {
+        "process": "sf",
+        "temp_c": 0,
+        "vdd_v": 1.8
+      },
+      "status": "valid",
+      "min_margin_v": 0.2865427942446357,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -54.97151747192066,
+            -54.97151446391005
+          ],
+          "fundamental_peak_v": 0.1398194620650162
+        },
+        {
+          "fft_dbc": [
+            -54.964308530766964,
+            -54.96430839786629
+          ],
+          "fundamental_peak_v": 0.13982350314845565
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0002964186819856076,
+        "output_noise_v_rms": 0.0003343913131694689
+      }
+    },
+    {
+      "corner": {
+        "process": "sf",
+        "temp_c": 27,
+        "vdd_v": 1.8
+      },
+      "status": "valid",
+      "min_margin_v": 0.2759008162648888,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -55.22297714826785,
+            -55.222974469358505
+          ],
+          "fundamental_peak_v": 0.13650224775672362
+        },
+        {
+          "fft_dbc": [
+            -55.215584455242784,
+            -55.215584278544085
+          ],
+          "fundamental_peak_v": 0.13650650037276543
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0003052652191215917,
+        "output_noise_v_rms": 0.0003412046811272067
+      }
+    },
+    {
+      "corner": {
+        "process": "sf",
+        "temp_c": 125,
+        "vdd_v": 1.8
+      },
+      "status": "valid",
+      "min_margin_v": 0.2342619557360967,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -56.31348037068229,
+            -56.31347896103981
+          ],
+          "fundamental_peak_v": 0.1251458532082814
+        },
+        {
+          "fft_dbc": [
+            -56.30550394184414,
+            -56.305503873526234
+          ],
+          "fundamental_peak_v": 0.1251507045103992
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0003395283408370819,
+        "output_noise_v_rms": 0.00036519288213087347
+      }
+    },
+    {
+      "corner": {
+        "process": "sf",
+        "temp_c": 0,
+        "vdd_v": 1.89
+      },
+      "status": "valid",
+      "min_margin_v": 0.27822924946661587,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -56.06045613926086,
+            -56.06045237784963
+          ],
+          "fundamental_peak_v": 0.14403587717592423
+        },
+        {
+          "fft_dbc": [
+            -56.0534314344784,
+            -56.053431273430256
+          ],
+          "fundamental_peak_v": 0.1440396721806688
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.000298102006153942,
+        "output_noise_v_rms": 0.0003421600771499837
+      }
+    },
+    {
+      "corner": {
+        "process": "sf",
+        "temp_c": 27,
+        "vdd_v": 1.89
+      },
+      "status": "valid",
+      "min_margin_v": 0.26692652708091,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -56.2616311898309,
+            -56.261627806567944
+          ],
+          "fundamental_peak_v": 0.1406560802852124
+        },
+        {
+          "fft_dbc": [
+            -56.25441293154525,
+            -56.25441269924005
+          ],
+          "fundamental_peak_v": 0.14066011203801737
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.00030647595574358915,
+        "output_noise_v_rms": 0.0003486704939994469
+      }
+    },
+    {
+      "corner": {
+        "process": "sf",
+        "temp_c": 125,
+        "vdd_v": 1.89
+      },
+      "status": "valid",
+      "min_margin_v": 0.22292853244255073,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -57.21001664109117,
+            -57.21001464845736
+          ],
+          "fundamental_peak_v": 0.1290697058379886
+        },
+        {
+          "fft_dbc": [
+            -57.20218670162488,
+            -57.20218664223033
+          ],
+          "fundamental_peak_v": 0.12907441826766725
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.00033914950859985555,
+        "output_noise_v_rms": 0.00037188284869537643
+      }
+    },
+    {
+      "corner": {
+        "process": "fs",
+        "temp_c": 0,
+        "vdd_v": 1.71
+      },
+      "status": "valid",
+      "min_margin_v": 0.14661726437575764,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -54.48238784740419,
+            -54.48238813878733
+          ],
+          "fundamental_peak_v": 0.12004780779957598
+        },
+        {
+          "fft_dbc": [
+            -54.47349435670398,
+            -54.47349436125822
+          ],
+          "fundamental_peak_v": 0.12005380530227959
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.000297816683748215,
+        "output_noise_v_rms": 0.000316184050205181
+      }
+    },
+    {
+      "corner": {
+        "process": "fs",
+        "temp_c": 27,
+        "vdd_v": 1.71
+      },
+      "status": "valid",
+      "min_margin_v": 0.1383497559848552,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -55.005409217449284,
+            -55.005409765394376
+          ],
+          "fundamental_peak_v": 0.11749921503512586
+        },
+        {
+          "fft_dbc": [
+            -54.99641248066262,
+            -54.996412500828185
+          ],
+          "fundamental_peak_v": 0.11750528139310105
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0003079129554291746,
+        "output_noise_v_rms": 0.00032436261729482335
+      }
+    },
+    {
+      "corner": {
+        "process": "fs",
+        "temp_c": 125,
+        "vdd_v": 1.71
+      },
+      "status": "valid",
+      "min_margin_v": 0.10434861041059618,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -56.11802689964479,
+            -56.118028461655996
+          ],
+          "fundamental_peak_v": 0.11007427224875953
+        },
+        {
+          "fft_dbc": [
+            -56.10870420758474,
+            -56.10870424045292
+          ],
+          "fundamental_peak_v": 0.11008050579519663
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.00034404248473468357,
+        "output_noise_v_rms": 0.0003537671438332146
+      }
+    },
+    {
+      "corner": {
+        "process": "fs",
+        "temp_c": 0,
+        "vdd_v": 1.8
+      },
+      "status": "valid",
+      "min_margin_v": 0.13417020797758883,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -55.71869005566326,
+            -55.71868995212003
+          ],
+          "fundamental_peak_v": 0.12428004765598569
+        },
+        {
+          "fft_dbc": [
+            -55.709985577801156,
+            -55.70998557998556
+          ],
+          "fundamental_peak_v": 0.12428592584437655
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0002981418697658157,
+        "output_noise_v_rms": 0.0003231150875069926
+      }
+    },
+    {
+      "corner": {
+        "process": "fs",
+        "temp_c": 27,
+        "vdd_v": 1.8
+      },
+      "status": "valid",
+      "min_margin_v": 0.1251747363210821,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -56.20791830055278,
+            -56.20791850754305
+          ],
+          "fundamental_peak_v": 0.12161434356482896
+        },
+        {
+          "fft_dbc": [
+            -56.1991020145214,
+            -56.199102016348846
+          ],
+          "fundamental_peak_v": 0.12162031219233979
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0003076670418476936,
+        "output_noise_v_rms": 0.00033096763521232685
+      }
+    },
+    {
+      "corner": {
+        "process": "fs",
+        "temp_c": 125,
+        "vdd_v": 1.8
+      },
+      "status": "valid",
+      "min_margin_v": 0.08869908398040974,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -57.18463070398148,
+            -57.184632050722364
+          ],
+          "fundamental_peak_v": 0.11393401129285252
+        },
+        {
+          "fft_dbc": [
+            -57.175480024548364,
+            -57.17548007187466
+          ],
+          "fundamental_peak_v": 0.11394020543774164
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0003416487612628027,
+        "output_noise_v_rms": 0.00035949052655175024
+      }
+    },
+    {
+      "corner": {
+        "process": "fs",
+        "temp_c": 0,
+        "vdd_v": 1.89
+      },
+      "status": "valid",
+      "min_margin_v": 0.12240625264063865,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -56.90655043001085,
+            -56.90654989256909
+          ],
+          "fundamental_peak_v": 0.12809985469975496
+        },
+        {
+          "fft_dbc": [
+            -56.89801721275599,
+            -56.89801720060535
+          ],
+          "fundamental_peak_v": 0.12810560444525032
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.00029828775550202883,
+        "output_noise_v_rms": 0.0003293983432497923
+      }
+    },
+    {
+      "corner": {
+        "process": "fs",
+        "temp_c": 27,
+        "vdd_v": 1.89
+      },
+      "status": "valid",
+      "min_margin_v": 0.11270872752455441,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -57.36489935545703,
+            -57.364899167955315
+          ],
+          "fundamental_peak_v": 0.12533484955069132
+        },
+        {
+          "fft_dbc": [
+            -57.35625477166394,
+            -57.356254747937314
+          ],
+          "fundamental_peak_v": 0.12534070950474982
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0003072467505211467,
+        "output_noise_v_rms": 0.00033691752034744135
+      }
+    },
+    {
+      "corner": {
+        "process": "fs",
+        "temp_c": 125,
+        "vdd_v": 1.89
+      },
+      "status": "valid",
+      "min_margin_v": 0.07386296988803467,
+      "hd3_replay": [
+        {
+          "fft_dbc": [
+            -58.21690307639866,
+            -58.2169049247628
+          ],
+          "fundamental_peak_v": 0.11743192118528013
+        },
+        {
+          "fft_dbc": [
+            -58.20791405746185,
+            -58.20791408130563
+          ],
+          "fundamental_peak_v": 0.11743806102001926
+        }
+      ],
+      "noise_replay": {
+        "input_noise_v_rms": 0.0003390214975044716,
+        "output_noise_v_rms": 0.0003644547717432798
+      }
+    }
+  ]
+}
