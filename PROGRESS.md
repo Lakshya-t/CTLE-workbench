@@ -1,5 +1,12 @@
 # Research reconstruction progress
 
+## Public project checkout and browser demo
+
+- Default branch `9dfefcd93de924cdbbe7361686f1254b279d3837` adds the interactive archived-data viewer, concise README, offline build, and local simulator entry point. The default checkout excludes agent instructions, planning files and the superseded prototype while the historical revisions retain them. The simulation package now lives under `ctle/`. Archived simulation data and frozen protocol files remain intact.
+- Chromium exercised both waveforms, all 45 operating-condition selections, both channel profiles and widths down to 320 px with no page errors. Local verification passed 124 tests, three archive checks, both historical checks and byte-for-byte replay of 180 analyses. The staging workflow passed all three jobs. [Workflow](https://github.com/Lakshya-t/instaEquilizer/actions/runs/50612720673)
+- The new local wrapper launched four fresh pinned Ngspice analyses from clean `9dfefcd`. Run `ctle-demo-6387199ca29b4ce1bed1d41d7a3eb701` returned `expected_outcomes_observed` with valid nominal OP/AC/tone measurements and the expected legacy physical rejection. Archive SHA-256 `e23129e94286c530a40f0dbc31da7b35ec6149303c94ffd891e7374d096642ed`.
+- The owner enabled Pages. Deployment `8702902985` succeeded for the exact default-branch commit and reported the public project URL. The cloud shell proxy denied direct requests to the Pages hostname, so the browser checks used the same built viewer locally. [Deployment](https://github.com/Lakshya-t/instaEquilizer/actions/runs/50612910909) · [Demo](https://lakshya-t.github.io/instaEquilizer/)
+
 ## Initial handoff — 2026-12-12
 
 Original repository: https://github.com/Lakshya-t/instaEquilizer
