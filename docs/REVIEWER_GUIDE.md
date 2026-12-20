@@ -1,5 +1,7 @@
 # Independent Review and Reproduction Guide
 
+> **Historical document.** This page describes the original submission. The [audit](../research/audit/README.md) records which observations were verified and their limits. Use the [project README](../README.md) for current research results and reproduction instructions.
+
 This guide is for a teammate, mentor, or reviewer who has not seen the
 project before. The repository is the source of truth; generated results are
 evidence produced by a particular run and should not be treated as code.

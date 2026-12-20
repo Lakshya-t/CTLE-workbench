@@ -1,5 +1,7 @@
 # Reproducibility Guide
 
+> **Historical document.** This page describes the original submission. The [audit](../research/audit/README.md) records which observations were verified and their limits. Use the [project README](../README.md) for current research results and reproduction instructions.
+
 ## 1. Prerequisites
 
 The electrical flow was exercised on WSL/Ubuntu with Python 3.12, Ngspice and an official SKY130 PDK installation. Python packages are listed in the root `requirements.txt`.

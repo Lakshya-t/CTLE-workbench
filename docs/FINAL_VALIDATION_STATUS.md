@@ -1,5 +1,7 @@
 # Final Validation Status
 
+> **Historical document.** This page describes the original submission. The [audit](../research/audit/README.md) records which observations were verified and their limits. Use the [project README](../README.md) for current research results and reproduction instructions.
+
 ## Released Evidence
 
 The final evidence included in this repository is the selected-design electrical validation recovered from preserved Ngspice outputs. It is stored under `docs/evidence/` and reports **45/45 passing PVT corners** across:

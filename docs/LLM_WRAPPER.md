@@ -1,5 +1,7 @@
 # LLM Human-Interaction Wrapper
 
+> **Historical document.** This page describes the original submission. The [audit](../research/audit/README.md) records which observations were verified and their limits. Use the [project README](../README.md) for current research results and reproduction instructions.
+
 The hackathon lists LLM-based human interaction as a bonus. This project
 implements a safety-first wrapper around the existing PPO/Ngspice flow.
 
