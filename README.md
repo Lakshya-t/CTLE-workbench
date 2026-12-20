@@ -33,15 +33,15 @@ The first 1.8 V bridge was feasible at nominal bias and fell below the sink-rese
 
 | Quantity | Revised v2 result over the 45-corner grid |
 | --- | --- |
-| Minimum DC sink reserve | 92.971 mV |
-| Minimum sink reserve during tone | 73.863 mV against a 50 mV guard |
+| Minimum DC device reserve | 92.971 mV |
+| Minimum device reserve during tone | 73.863 mV against a 50 mV guard |
 | Bias-inclusive DC power | 3.267–4.883 mW |
-| CTLE boost relative to low-frequency gain | 3.255–4.076 dB |
+| CTLE boost relative to gain at 1 MHz | 3.255–4.076 dB |
 | Absolute differential gain at 2.5 GHz | +0.920 to +3.230 dB |
 | Fine-resolution HD3, 2.5 GHz tone at 100 mV differential input peak | −58.208 to −53.555 dBc |
 | Maximum integrated input-referred noise, 100 kHz to 2.5 GHz | 0.344043 mV RMS |
 
-Sink reserve is the margin between the current-sink device’s drain–source voltage and the model’s saturation-voltage indicator. Power covers the CTLE core and its bias circuitry. The grid does not include the power of a hardware DFE, extracted parasitics or a finite-impedance channel driver. [Measurement protocol](research/measurement-protocol.md) · [Independent raw-data replay](research/evidence/bridge-stress-v2-33a6b3a75cc64054a2e6c4c159096198-replay.json)
+The reserve is the minimum drain–source voltage minus the model’s saturation-voltage indicator across the monitored sinks, input banks and bias reference. Power covers the CTLE core and its bias circuitry. The grid does not include the power of a hardware DFE, extracted parasitics or a finite-impedance channel driver. [Measurement protocol](research/measurement-protocol.md) · [Independent raw-data replay](research/evidence/bridge-stress-v2-33a6b3a75cc64054a2e6c4c159096198-replay.json)
 
 ## Research stages
 

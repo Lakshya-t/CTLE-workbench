@@ -1,5 +1,13 @@
 # Research reconstruction progress
 
+## Verified schematic handoff and main integration
+
+- Integrated original main `416a4be` and research branch `58fff9e` in merge `7f502ad`. The README records the verified stages, remaining work, pinned demo entry point and evidence links. The original submission guides now identify their historical scope. Research CI is enabled for both branches.
+- From the clean merge checkout, `OPENBLAS_NUM_THREADS=1 NGSPICE_EXE=<pinned-ngspice> <pinned-python> -m unittest discover -s tests -q` passed 124 tests. `<pinned-python> -m unittest research.audit.test_evidence_review -q` passed three more. Both executable historical checks exited zero and retained the old summary's unverified electrical status.
+- `PYTHON=<pinned-python> scripts/replay-direct-drive.sh` verified 180 analyses at all 45 registered corners and matched the retained replay byte for byte. The fresh RC and authenticated TT device v2 commands exited zero, verifying 401 and 151 points respectively. The RC cutoff was 159.161 MHz. [Verification commands](research/verification.md)
+- The fresh live demonstration `ctle-demo-314abc6c135d41ad9772599cf7b506d3` exited zero with `expected_outcomes_observed`. Valid Ngspice measurements were recorded for nominal OP, AC, tone transient and legacy A01. Nominal OP and tone passed their physical guards, and legacy A01 failed its physical guard as expected. The report and ZIP passed integrity checks for two plot datasets and 25 report links. Archive SHA-256 `7f2deac49a4078f8af27c28f5f55f887c117202f07991c2eb98cd3a87b80030b`. [Live command](research/demonstration.md) · [Tracked reference archive](research/evidence/closeout-554693e.zip)
+- This closes the documented schematic handoff. Independent full-cohort simulator replication, multi-seed equal-cost optimization, receiver PVT, CTLE global variation, layout, silicon and contributor licensing remain open. [Pending research](README.md#pending-research)
+
 ## Initial handoff — 2026-12-12
 
 Original repository: https://github.com/Lakshya-t/instaEquilizer
@@ -125,7 +133,7 @@ The user reports a published Codex cloud environment; the setup screenshot repor
 - PPO real pilot preregistration `d2ae9f4` pushed and independently matched to the remote. It pairs trained and untrained arms on the same two corners and six deployment requests, with four separately budgeted training requests for PPO and one fresh validation per arm if feasible. Full test suite at the checkpoint passed 116 tests plus three separate evidence archive tests.
 - Complete supported-geometry statistical repeat `statistical-model-support-v2-405b9c00fb3d443189f06c3c9df250a9` exited 0 from clean `0eae96c`. All eight planned TT/MC simulations completed under the unchanged 60 s timeout. The formerly timed-out MC seed yielded 95.918193 µA mean current. MC means spanned 14.533520 µA across the declared distinct seeds and the repeated raw table was byte-identical. Independent Decimal replay exited 0. Archive SHA-256 `2b4dd70bd7f8ee56485df0f0494817d8ea351384f193a37506407a27def6b4fa`. Inference is limited to the 5 µm paired fixture. CTLE variation remains open due to the original-geometry model-bin incompatibility.
 
-## Current gate status
+## Gate status before the schematic closeout
 
 | Gate | State | Verified scope and remaining work |
 | --- | --- | --- |
